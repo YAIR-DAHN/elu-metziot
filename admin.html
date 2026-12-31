@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>ניהול · אלו מציאות</title>
+    <meta name="theme-color" content="#1B2437">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/config.js?v=cache1"></script>
+    <script src="js/site-config.js"></script>
+    <script src="js/site-apply.js"></script>
+    <script src="js/common.js?v=5787"></script>
+    <script src="js/ai-gallery-config.js"></script>
+    <script src="js/ai-gallery-admin.js"></script>
+    <script src="js/vendor/qrcode.js"></script>
+    <script src="js/branch-quiz-core.js"></script>
+    <script src="js/xlsx-lite.js"></script>
+    <script src="js/admin.js?v=5787" defer></script>
+</head>
+<body class="ap" data-page="admin">
+    <section id="ap-gate" class="ap-gate">
+        <form id="ap-login" class="ap-login">
+            <img src="assets/logos/or-israeli-logo.png" alt="אור ישראלי">
+            <p class="ap-login__kicker" data-copy="pages.admin.kicker">אלו מציאות · חורף תשפ״ז</p>
+            <h1>פאנל ניהול</h1>
+            <p class="ap-login__lead">שאלות, תשובות, סניפים, נרשמים וזוכים. העריכה בגוגל שיטס נשארת פתוחה במקביל.</p>
+            <label for="ap-user">שם משתמש לרכז</label>
+            <input id="ap-user" autocomplete="username" maxlength="40" placeholder="מנהלים משאירים ריק">
+            <label for="ap-pin">קוד כניסה</label>
+            <input id="ap-pin" type="password" autocomplete="current-password" required>
+            <p id="ap-login-error" class="ap-error" hidden></p>
+            <button type="submit">כניסה</button>
+            <!-- <a class="ap-login__sheets" href="https://docs.google.com/spreadsheets/d/1vzNdXWaZe1FKk4SFy0mWhbJ7s64zC-HAMOdMnXV52v4/edit" target="_blank" rel="noopener">פתיחת הגיליון בגוגל שיטס</a>
+            <details class="ap-login__help">
+                <summary>לפני הכניסה הראשונה</summary>
+                <p>צריך להדביק את <strong>Code.gs</strong> ב-Apps Script ולפרסם גרסה חדשה על אותה פריסה קיימת, כדי שכתובת ה-API לא תשתנה. אם עוד אין רשימת מנהלים, הקוד הראשוני זהה לקוד של ניהול ניחושי התמונות. בכניסה הראשונה נוצרים גיליונות שבועות, ארכיון תשובות ומנהלים. גיליון התשובות הפתוח לא נמחק.</p>
+            </details> -->
+        </form>
+    </section>
+
+    <div id="ap-app" class="ap-shell" hidden>
+        <aside class="ap-nav">
+            <div class="ap-nav__brand">
+                <img src="assets/logos/or-israeli-logo.png" alt="">
+                <div>
+                    <strong>ניהול</strong>
+                    <span id="ap-role">צפייה</span>
+                </div>
+            </div>
+            <nav id="ap-nav" aria-label="תפריט ניהול"></nav>
+            <div class="ap-nav__foot">
+                <a id="ap-sheets" href="https://docs.google.com/spreadsheets/d/1n7C8c2i0D0UDyXdNt--x4NNaC7EnQYdnqITELt1BrVY/edit" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">table_view</span>גוגל שיטס</a>
+                <button type="button" id="ap-pin-open"><span class="material-icons" aria-hidden="true">key</span>החלפת קוד</button>
+                <button type="button" id="ap-logout"><span class="material-icons" aria-hidden="true">logout</span>יציאה</button>
+            </div>
+        </aside>
+        <div class="ap-main">
+            <header class="ap-top">
+                <div class="ap-top__start">
+                    <button type="button" class="ap-back" id="ap-back" disabled aria-label="חזרה"><span class="material-icons" aria-hidden="true">arrow_forward</span><span class="ap-back__text">חזרה</span></button>
+                    <div>
+                        <p class="ap-top__hello" id="ap-hello">שלום</p>
+                        <p class="ap-top__note">שמירה מציגה את הנתונים מהגיליון. עריכה ישירה בשיטס מופיעה כאן אחרי הרענון, או תוך כמה דקות.</p>
+                    </div>
+                </div>
+                <button type="button" class="ap-sheet-refresh" id="ap-sheet-refresh"><span class="material-icons" aria-hidden="true">sync</span>רענון מהגיליון</button>
+            </header>
+            <main id="ap-view"></main>
+        </div>
+    </div>
+
+    <div id="ap-toast" class="ap-toast" hidden></div>
+    <div id="ap-modal" class="ap-modal" hidden>
+        <div class="ap-modal__card" role="dialog" aria-modal="true">
+            <p id="ap-modal-text"></p>
+            <div class="ap-modal__actions">
+                <button type="button" id="ap-modal-cancel">ביטול</button>
+                <button type="button" id="ap-modal-ok">אישור</button>
+            </div>
+        </div>
+    </div>
+    <form id="ap-pin-modal" class="ap-modal" hidden>
+        <div class="ap-modal__card">
+            <h2>החלפת קוד</h2>
+            <label>קוד חדש<input name="next" type="password" minlength="6" maxlength="40" required autocomplete="new-password"></label>
+            <label>אימות<input name="again" type="password" minlength="6" maxlength="40" required autocomplete="new-password"></label>
+            <p class="ap-help">אפשר קוד שמתחיל ב-0. הספרה נשמרת.</p>
+            <p class="ap-error" data-pin-error hidden></p>
+            <div class="ap-modal__actions">
+                <button type="button" id="ap-pin-cancel">ביטול</button>
+                <button type="submit">שמירה</button>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

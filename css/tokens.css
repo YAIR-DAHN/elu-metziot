@@ -1,0 +1,35 @@
+/**
+ * ערכת צבע וטיפוגרפיה של המיזם.
+ * מחזור חדש מחליף ערכים כאן.
+ */
+:root {
+    --site-blue: #5B4A8A;
+    --site-blue-dark: #1B2437;
+    --site-blue-light: #F3EEE4;
+    --site-blue-soft: #E7DFF0;
+    --site-cyan: #8A7BB5;
+    --site-rose: #C4A15A;
+    --site-rose-light: #F8F1DE;
+    --site-yellow: #F3E2A8;
+    --site-yellow-strong: #D4B15A;
+    --site-gold: #A7843A;
+    --site-teal: #3F6B4A;
+    --site-red: #9B3D32;
+    --site-white: #fffdf8;
+    --site-ink: #1B2437;
+    --site-muted: #5E584E;
+    --site-card: #fffdf8;
+    --site-paper: #F4EFE4;
+    --site-line: #E2D8C6;
+    --site-radius-lg: 1.1rem;
+    --site-radius-xl: 1.5rem;
+    --site-shadow: 0 16px 40px rgba(27, 36, 55, 0.1);
+    --site-shadow-hover: 0 22px 48px rgba(27, 36, 55, 0.16);
+    --site-glow-rose: 0 0 0 3px rgba(91, 74, 138, 0.18);
+    --site-glow-cyan: 0 0 0 3px rgba(167, 132, 58, 0.2);
+    --site-font-display: 'Frank Ruhl Libre', 'Noto Sans Hebrew', serif;
+    --site-font-body: 'Noto Sans Hebrew', 'Heebo', system-ui, sans-serif;
+    --site-max: 1120px;
+    --site-header: #1B2437;
+    --site-focus: #5B4A8A;
+}

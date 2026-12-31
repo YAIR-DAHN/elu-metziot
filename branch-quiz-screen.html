@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>תצוגת מקרן · אור ישראלי</title>
+    <meta name="theme-color" content="#081428">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/branch-quiz-screen.css">
+    <script src="js/config.js"></script>
+    <script src="js/vendor/qrcode.js"></script>
+    <script src="js/branch-quiz-core.js"></script>
+    <script src="js/branch-quiz-screen.js" defer></script>
+</head>
+<body class="ps" data-phase="loading" data-urgency="calm">
+    <div class="ps-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="ps-top">
+        <div class="ps-brand">
+            <img src="assets/logos/or-israeli-logo.png" alt="">
+            <span>אור ישראלי</span>
+        </div>
+        <h1 id="ps-title"></h1>
+        <p class="ps-pill"><i></i><span id="ps-pill-text"></span></p>
+    </header>
+
+    <main class="ps-main">
+        <section class="ps-stage">
+            <div class="ps-join">
+                <div class="ps-qr" id="ps-qr"></div>
+                <p class="ps-join__lead">סורקים את הקוד ונכנסים למבחן</p>
+                <p class="ps-join__url" id="ps-url" dir="ltr"></p>
+            </div>
+
+            <div class="ps-clock" id="ps-clock">
+                <svg class="ps-ring" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="ps-ring__track" cx="100" cy="100" r="90"></circle>
+                    <circle class="ps-ring__bar" id="ps-ring-bar" cx="100" cy="100" r="90"></circle>
+                </svg>
+                <div class="ps-clock__face">
+                    <small id="ps-clock-label"></small>
+                    <b id="ps-clock-time" dir="ltr"></b>
+                    <span id="ps-clock-sub"></span>
+                </div>
+            </div>
+
+            <p class="ps-wish" id="ps-wish"></p>
+        </section>
+
+        <section class="ps-board">
+            <header class="ps-board__head">
+                <h2 id="ps-board-title"></h2>
+                <p class="ps-board__count"><b id="ps-board-count">0</b><span id="ps-board-of"></span></p>
+            </header>
+            <ul class="ps-names" id="ps-names" data-density="1"></ul>
+            <p class="ps-empty" id="ps-empty"></p>
+        </section>
+    </main>
+
+    <div class="ps-flash" id="ps-count" hidden>
+        <p>המבחן מתחיל בעוד</p>
+        <b id="ps-count-n"></b>
+    </div>
+
+    <div class="ps-flash ps-flash--go" id="ps-go" hidden>
+        <i class="ps-rays" aria-hidden="true"></i>
+        <h2 id="ps-go-title"></h2>
+        <p id="ps-go-text"></p>
+    </div>
+
+    <div class="ps-cover" id="ps-cover">
+        <div class="ps-spinner" id="ps-cover-spinner" aria-hidden="true"></div>
+        <p id="ps-cover-text">טוענים את התצוגה…</p>
+    </div>
+
+    <button type="button" class="ps-full" id="ps-full">מסך מלא</button>
+    <i class="ps-net" id="ps-net" title="אין חיבור לשרת"></i>
+</body>
+</html>

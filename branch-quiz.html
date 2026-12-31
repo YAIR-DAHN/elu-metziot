@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>חידון סניף · אור ישראלי</title>
+    <meta name="theme-color" content="#1B2437">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/branch-quiz.css">
+    <script src="js/config.js"></script>
+    <script src="js/site-config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/branch-quiz-core.js"></script>
+    <script src="js/branch-quiz.js" defer></script>
+</head>
+<body class="bq">
+    <header class="bq-top">
+        <img src="assets/logos/or-israeli-logo.png" alt="אור ישראלי">
+        <div>
+            <strong id="bq-title">חידון סניף</strong>
+            <span id="bq-branch"></span>
+        </div>
+        <span class="bq-timer" id="bq-timer" hidden><span class="material-icons" aria-hidden="true">timer</span><b>0:00</b></span>
+    </header>
+
+    <main class="bq-main">
+        <section class="bq-card bq-state" id="bq-loading">
+            <div class="bq-spinner" aria-hidden="true"></div>
+            <p id="bq-loading-text">טוענים את החידון…</p>
+        </section>
+
+        <section class="bq-card bq-state" id="bq-message" hidden>
+            <span class="material-icons bq-state__icon" id="bq-message-icon" aria-hidden="true">lock</span>
+            <h1 id="bq-message-title"></h1>
+            <p id="bq-message-text"></p>
+            <button type="button" class="bq-btn" id="bq-message-retry" hidden>ניסיון נוסף</button>
+        </section>
+
+        <form class="bq-card" id="bq-intro" hidden novalidate>
+            <p class="bq-kicker" id="bq-intro-kicker">חידון מיוחד לסניף</p>
+            <h1 id="bq-intro-title"></h1>
+            <ul class="bq-facts">
+                <li><span class="material-icons" aria-hidden="true">quiz</span><span id="bq-intro-count"></span></li>
+                <li><span class="material-icons" aria-hidden="true">timer</span><span id="bq-intro-time">הזמן נמדד, ובשוויון בציון הזריז מנצח</span></li>
+                <li id="bq-intro-sync" hidden><span class="material-icons" aria-hidden="true">groups</span>המבחן נפתח לכולם באותו רגע</li>
+            </ul>
+            <p class="bq-notice" id="bq-intro-running" hidden></p>
+            <label for="bq-name">שם מלא</label>
+            <input id="bq-name" autocomplete="name" maxlength="60" required>
+            <div id="bq-branch-field" hidden>
+                <label for="bq-branch-input">שם הסניף</label>
+                <input id="bq-branch-input" list="bq-branches" autocomplete="off" maxlength="60">
+                <datalist id="bq-branches"></datalist>
+            </div>
+            <label for="bq-phone">מספר טלפון</label>
+            <input id="bq-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="05X-XXXXXXX" required>
+            <p class="bq-error" id="bq-intro-error" hidden></p>
+            <button type="submit" class="bq-btn bq-btn--big" id="bq-intro-go"><span id="bq-intro-go-text">מתחילים</span><span class="material-icons" aria-hidden="true">arrow_back</span></button>
+        </form>
+
+        <section class="bq-card bq-state bq-lobby" id="bq-lobby" hidden>
+            <span class="material-icons bq-state__icon is-ok" aria-hidden="true">how_to_reg</span>
+            <h1>נרשמת בהצלחה</h1>
+            <p id="bq-lobby-who"></p>
+            <div class="bq-wait" id="bq-wait">
+                <p id="bq-wait-label">ממתינים לפתיחת המבחן</p>
+                <b id="bq-wait-clock" hidden></b>
+                <div class="bq-wait__dots" id="bq-wait-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <ul class="bq-facts">
+                <li><span class="material-icons" aria-hidden="true">quiz</span><span id="bq-lobby-count"></span></li>
+                <li><span class="material-icons" aria-hidden="true">timer</span><span id="bq-lobby-time"></span></li>
+                <li><span class="material-icons" aria-hidden="true">smartphone</span>המבחן ייפתח כאן לבד. משאירים את הדף פתוח ולא נועלים את המסך.</li>
+            </ul>
+            <button type="button" class="bq-link" id="bq-lobby-edit">תיקון הפרטים שלי</button>
+        </section>
+
+        <section id="bq-quiz" hidden>
+            <div class="bq-progress">
+                <div class="bq-progress__bar"><span id="bq-progress-fill"></span></div>
+                <p><span id="bq-progress-text"></span></p>
+            </div>
+            <article class="bq-card bq-question" id="bq-question" aria-live="polite"></article>
+            <nav class="bq-dots" id="bq-dots" aria-label="מעבר בין שאלות"></nav>
+            <div class="bq-controls">
+                <button type="button" class="bq-btn bq-btn--ghost" id="bq-prev"><span class="material-icons" aria-hidden="true">arrow_forward</span>הקודמת</button>
+                <button type="button" class="bq-btn bq-btn--ghost" id="bq-next">הבאה<span class="material-icons" aria-hidden="true">arrow_back</span></button>
+                <button type="button" class="bq-btn" id="bq-submit" hidden><span class="material-icons" aria-hidden="true">send</span>סיום והגשה</button>
+            </div>
+        </section>
+
+        <section class="bq-card bq-state" id="bq-sending" hidden>
+            <div class="bq-spinner" aria-hidden="true"></div>
+            <h1 id="bq-sending-title">שולחים את התשובות…</h1>
+            <p id="bq-sending-text">עוד רגע. לא לסגור את הדף.</p>
+            <button type="button" class="bq-btn" id="bq-sending-retry" hidden>שליחה עכשיו</button>
+        </section>
+
+        <section class="bq-card bq-state" id="bq-done" hidden>
+            <span class="material-icons bq-state__icon is-ok" aria-hidden="true">check_circle</span>
+            <h1>התשובות נקלטו!</h1>
+            <p id="bq-done-text">תודה שהשתתפת. התוצאות יוכרזו בסניף.</p>
+            <button type="button" class="bq-btn bq-btn--ghost" id="bq-again">משתתף נוסף מאותו טלפון</button>
+        </section>
+    </main>
+
+    <p class="bq-net" id="bq-net" hidden><span class="material-icons" aria-hidden="true">wifi_off</span>אין חיבור לאינטרנט. מנסים להתחבר שוב…</p>
+
+    <div class="bq-modal" id="bq-confirm" hidden>
+        <div class="bq-modal__card" role="dialog" aria-modal="true">
+            <p id="bq-confirm-text"></p>
+            <div class="bq-modal__actions">
+                <button type="button" class="bq-btn bq-btn--ghost" id="bq-confirm-cancel">חזרה לשאלות</button>
+                <button type="button" class="bq-btn" id="bq-confirm-ok">הגשה</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

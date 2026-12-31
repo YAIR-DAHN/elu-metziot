@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HJV6EQFRPY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HJV6EQFRPY');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חידון שבועי · אלו מציאות</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/program-skin.css?v=5787d">
+    <link rel="stylesheet" href="css/quiz-experience.css?v=5787d">
+    <meta name="theme-color" content="#1B2437">
+    <script src="js/config.js?v=cache1"></script>
+    <script src="js/site-config.js"></script>
+    <script src="js/site-apply.js"></script>
+    <script src="js/common.js?v=5787"></script>
+    <script src="js/quiz.js?v=5787b"></script>
+</head>
+<body data-page="quiz" class="quiz-page">
+    <a class="skip-link" href="#quiz-main">דילוג לתוכן</a>
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>טוען...</p>
+    </div>
+
+    <header class="modern-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="main-logo">
+                    <img src="assets/logos/or-israeli-logo.png" alt="אור ישראלי">
+                </div>
+            </div>
+            <a href="index.html" class="back-button">
+                <span class="material-icons">arrow_back</span>
+                חזרה לדף הבית
+            </a>
+        </div>
+    </header>
+
+    <main id="quiz-main" class="modern-main quiz-main">
+        <section class="quiz-hero">
+            <p class="quiz-hero__eyebrow" data-copy="program.season">חורף תשפ״ז</p>
+            <h1 data-copy="pages.quiz.heading">חידון שבועי</h1>
+            <p class="quiz-hero__lead" data-copy="pages.quiz.lead">בוחרים מסלול ונושא, עונים על השאלות, ושולחים בסוף.</p>
+        </section>
+
+        <div id="quiz-announcement" class="quiz-announcement" hidden>
+            <div class="announcement-content">
+                <button class="close-announcement" aria-label="סגירה">
+                    <span class="material-icons">close</span>
+                </button>
+                <h2 data-copy="pages.quiz.announcementTitle">ברוכים הבאים לחידון השבועי!</h2>
+                <p id="announcement-text" data-copy="pages.quiz.announcement">מדי שבוע חידון חדש על אלו מציאות. בהצלחה!</p>
+                <button class="start-quiz-btn">להתחיל</button>
+            </div>
+        </div>
+
+        <div id="registration-form" class="registration-form quiz-entry">
+            <ol class="quiz-steps" aria-label="שלבי הכניסה">
+                <li class="is-on">פרטים</li>
+                <li>מסלול ונושא</li>
+                <li>החידון</li>
+            </ol>
+            <form id="userDetailsForm" novalidate onsubmit="return false;">
+                <div class="quiz-entry__grid">
+                    <div class="form-group">
+                        <label for="userName">שם מלא</label>
+                        <input type="text" id="userName" name="userName" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">מספר טלפון</label>
+                        <input type="tel" id="phone" name="phone" placeholder="05X-XXXXXXX" inputmode="numeric" autocomplete="tel" required>
+                    </div>
+                    <div class="form-group quiz-entry__span">
+                        <label for="branch">סניף</label>
+                        <div class="branch-search-container">
+                            <input type="text" id="branch" name="branch" placeholder="הקלד לחיפוש סניף..." autocomplete="off" required>
+                            <div class="branch-results"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset class="quiz-choice" id="track-field">
+                    <legend>מסלול לימוד</legend>
+                    <div class="quiz-choice__grid" id="track-cards">
+                        <button type="button" class="quiz-choice__card" data-track="מתחילים">
+                            <strong>מתחילים</strong>
+                            <span>החידון של מסלול המתחילים</span>
+                        </button>
+                        <button type="button" class="quiz-choice__card" data-track="מתקדמים">
+                            <strong>מתקדמים</strong>
+                            <span>החידון של מסלול המתקדמים</span>
+                        </button>
+                    </div>
+                    <select id="track" name="track" required hidden>
+                        <option value="">בחרו מסלול</option>
+                        <option value="מתחילים">מתחילים</option>
+                        <option value="מתקדמים">מתקדמים</option>
+                    </select>
+                </fieldset>
+
+                <fieldset class="quiz-choice" id="topic-field">
+                    <legend>נושא הלימוד</legend>
+                    <div class="quiz-choice__grid" id="topic-cards">
+                        <p class="quiz-choice__empty">קודם בוחרים מסלול</p>
+                    </div>
+                    <select id="topic" name="topic" required hidden>
+                        <option value="">קודם בוחרים מסלול</option>
+                    </select>
+                </fieldset>
+
+                <p class="quiz-session-note" id="quiz-session-note" hidden></p>
+
+                <label class="checkbox-label quiz-remember">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <span class="checkmark"></span>
+                    לזכור את הפרטים לחידון הבא
+                </label>
+
+                <button type="submit" class="submit-button quiz-start">
+                    להתחיל את החידון
+                </button>
+            </form>
+        </div>
+
+        <div id="quiz-section" class="quiz-section hidden">
+            <div class="quiz-toolbar">
+                <div>
+                    <p class="quiz-toolbar__meta" id="quiz-meta">חידון שבועי</p>
+                    <p class="progress-text">
+                        שאלה <span id="currentQuestion">1</span> מתוך <span id="totalQuestions">10</span>
+                    </p>
+                </div>
+                <button type="button" class="quiz-sound-toggle" id="quizSoundToggle" aria-pressed="false" title="השתקת קול" aria-label="השתקה או הפעלת קול">
+                    <span class="material-icons quiz-sound-ico-on" aria-hidden="true">volume_up</span>
+                    <span class="material-icons quiz-sound-ico-off" aria-hidden="true">volume_off</span>
+                    <span class="quiz-sound-text">קול</span>
+                </button>
+            </div>
+            <div class="progress-container quiz-progress-immersive">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="quiz-question-scene" id="quizQuestionScene" aria-live="polite">
+                <div id="question-container" class="question-surface"></div>
+            </div>
+
+            <div class="quiz-controls">
+                <button class="nav-button" id="prevQuestion">הקודמת</button>
+                <button class="nav-button submit-button" id="submitQuiz">שליחת החידון</button>
+                <button class="nav-button" id="nextQuestion">הבאה</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

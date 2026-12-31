@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="תוכנית החורף של אור ישראלי: לימוד פרק אלו מציאות במסכת בבא מציעא. חידון שבועי, עדכונים והגרלות. חורף תשפ״ז.">
+    <meta property="og:title" content="אור ישראלי · אלו מציאות">
+    <meta property="og:description" content="פותרים גמרא ומתחברים לעולם של חכמה, ערכים וחיים.">
+    <meta property="og:image" content="assets/images/elu-cover.jpg">
+    <meta name="theme-color" content="#1B2437">
+
+    <link rel="icon" type="image/png" href="./assets/logos/or-israeli-logo.png">
+    <link rel="apple-touch-icon" href="./assets/logos/or-israeli-logo.png">
+
+    <title>אור ישראלי · אלו מציאות</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/program-skin.css">
+    <script src="js/config.js?v=cache1"></script>
+    <script src="js/site-config.js"></script>
+    <script src="js/site-apply.js"></script>
+    <script src="js/common.js?v=5787"></script>
+    <script src="js/updates.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</head>
+
+<body data-page="home">
+    <a class="skip-link" href="#main">דילוג לתוכן</a>
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>טוען...</p>
+    </div>
+
+    <header class="modern-header">
+        <div class="header-content-home-page">
+            <div class="logo-container">
+                <div class="main-logo">
+                    <img src="assets/logos/or-israeli-logo.png" alt="אור ישראלי" data-copy-src="assets.logo">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="modern-main">
+        <section class="hero-section hero-program animate-on-scroll">
+            <div class="hero-program__shell">
+                <div class="hero-program__ribbon">בס״ד</div>
+                <div class="hero-program__inner">
+                    <div class="hero-program__copy">
+                        <p class="hero-program__eyebrow" data-copy="program.season">חורף תשפ״ז</p>
+                        <p class="hero-program__kicker" data-copy="program.kicker">מסכת בבא מציעא</p>
+                        <h1 class="hero-program__title">
+                            <span class="hero-program__word" data-copy="program.title">פרק ״אלו מציאות״</span>
+                        </h1>
+                        <p class="hero-program__cycle" data-copy="program.headline">תוכנית החורף של אור ישראלי</p>
+                        <p class="hero-program__lead" data-copy="program.tagline">פותרים גמרא ומתחברים לעולם של חכמה, ערכים וחיים.</p>
+                        <div class="hero-program__chips">
+                            <a href="#" class="hero-chip" onclick="handleQuizNavigation(event); return false;">לחידון השבועי</a>
+                            <a href="register.html" class="hero-chip hero-chip--ghost">להרשמה</a>
+                            <a href="#prizes" class="hero-chip hero-chip--ghost">לפרסים</a>
+                        </div>
+                    </div>
+                    <div class="hero-program__visual">
+                        <img src="assets/images/elu-cover.jpg" alt="שער החוברת של תוכנית אלו מציאות, חורף תשפ״ז" width="723" height="1024" loading="eager" data-copy-src="assets.heroImage" data-copy-alt="assets.heroAlt">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="modern-nav animate-on-scroll" aria-label="ניווט בתוכנית">
+            <a href="#" class="nav-card" onclick="handleQuizNavigation(event)">
+                <div class="nav-icon" aria-hidden="true"><span class="material-icons">quiz</span></div>
+                <h3>חידון שבועי</h3>
+                <p>שעשועון קצר באתר, מדי שבוע</p>
+            </a>
+            <a href="register.html" class="nav-card">
+                <div class="nav-icon" aria-hidden="true"><span class="material-icons">how_to_reg</span></div>
+                <h3>הרשמה</h3>
+                <p>נרשמים פעם אחת לכל התוכנית</p>
+            </a>
+            <a href="winners.html" class="nav-card">
+                <div class="nav-icon" aria-hidden="true"><span class="material-icons">emoji_events</span></div>
+                <h3>הזוכים</h3>
+                <p>מי שזכה בחידון השבועי</p>
+            </a>
+            <a href="#" class="nav-card" data-feature="whatsapp" data-copy-href="links.whatsappUpdates" target="_blank" rel="noopener noreferrer">
+                <div class="nav-icon" aria-hidden="true"><span class="material-icons">forum</span></div>
+                <h3>עדכונים</h3>
+                <p>קבוצת וואטסאפ שקטה לחידונים והגרלות</p>
+            </a>
+            <a href="guess.html" class="nav-card" data-feature="gallery">
+                <div class="nav-icon" aria-hidden="true"><span class="material-icons">image_search</span></div>
+                <h3>משחק תמונות</h3>
+                <p>יופעל בהמשך התוכנית</p>
+            </a>
+        </nav>
+
+        <section class="path-section animate-on-scroll" aria-labelledby="path-title">
+            <h2 id="path-title" class="section-title">איך התוכנית עובדת</h2>
+            <p class="path-section__lead">לומדים בסניף, מתרגלים בחידון, וממשיכים יחד לאורך החורף.</p>
+            <ol class="path-steps">
+                <li class="path-step">
+                    <span class="path-step__num">1</span>
+                    <h3>לומדים את הסוגיה</h3>
+                    <p>בסניף פותרים את הגמרא בשפה ברורה, עם מילים, מושגים ונקודות לעיון.</p>
+                </li>
+                <li class="path-step">
+                    <span class="path-step__num">2</span>
+                    <h3>חידון שבועי</h3>
+                    <p>מדי שבוע חידון קצר באתר. משתתפים, צוברים, ונכנסים להגרלה.</p>
+                </li>
+                <li class="path-step">
+                    <span class="path-step__num">3</span>
+                    <h3>מחברים לחיים</h3>
+                    <p>שאלות אקטואליות מתוך הסוגיה, וחיבור בין התלמוד לחיי היום יום.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="booklet-section animate-on-scroll" aria-labelledby="booklet-title">
+            <h2 id="booklet-title" class="section-title">מה מחכה בחוברת</h2>
+            <p class="booklet-section__lead">החוברת מלווה את הלימוד השבועי, מהביאור ועד החיבור לחיים.</p>
+            <div class="booklet-grid">
+                <article class="booklet-card">
+                    <h3>ביאור הגמרא</h3>
+                    <p>בשפה קלה וברורה, כדי שאפשר יהיה לפתור ולהבין.</p>
+                </article>
+                <article class="booklet-card">
+                    <h3>מילים ומושגים</h3>
+                    <p>הסבר קצר למילים ולמושגים שעולים מתוך הסוגיה.</p>
+                </article>
+                <article class="booklet-card">
+                    <h3>עיון והשיבה</h3>
+                    <p>נקודות למחשבה, שאלות אקטואליות וחיבור לחיי היום יום.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="prizes" class="prizes-section animate-on-scroll">
+            <h2 class="section-title" data-copy="prizes.title">הפרסים שאפשר לזכות</h2>
+            <p class="prizes-section__lead" data-copy="prizes.lead">הגרלות לאורך התוכנית על פרסים כמו אוזניות, רמקולים וגיפט קארדים.</p>
+            <div class="prize-tickets" role="list">
+                <article class="prize-ticket prize-ticket--gold" role="listitem">
+                    <span class="prize-ticket__place">מקום ראשון</span>
+                    <strong class="prize-ticket__sum">פרס ראשון</strong>
+                </article>
+                <article class="prize-ticket" role="listitem">
+                    <span class="prize-ticket__place">מקום שני</span>
+                    <strong class="prize-ticket__sum">פרס שני</strong>
+                </article>
+                <article class="prize-ticket" role="listitem">
+                    <span class="prize-ticket__place">מקום שלישי</span>
+                    <strong class="prize-ticket__sum">פרס שלישי</strong>
+                </article>
+            </div>
+            <div class="raffle-row">
+                <article class="raffle-card">
+                    <span class="raffle-card__icon material-icons" aria-hidden="true">headphones</span>
+                    <div>
+                        <h3>אוזניות</h3>
+                        <p>בהגרלות התוכנית</p>
+                    </div>
+                </article>
+                <article class="raffle-card">
+                    <span class="raffle-card__icon material-icons" aria-hidden="true">speaker</span>
+                    <div>
+                        <h3>רמקולים</h3>
+                        <p>בהגרלות התוכנית</p>
+                    </div>
+                </article>
+                <article class="raffle-card">
+                    <span class="raffle-card__icon material-icons" aria-hidden="true">card_giftcard</span>
+                    <div>
+                        <h3>גיפט קארדים</h3>
+                        <p>בהגרלות התוכנית</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="updates-section animate-on-scroll">
+            <h2 class="section-title">עדכונים אחרונים</h2>
+            <div id="updates-container" class="updates-container">
+                <div class="loading-updates">
+                    <div class="spinner"></div>
+                    <p>טוען עדכונים...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="blessing-band animate-on-scroll">
+            <p class="blessing-band__wish" data-copy="program.blessing">בהצלחה מרובה!</p>
+            <p class="blessing-band__name" data-copy="program.coordinator">הרב חיים פוקס · רכז ארצי</p>
+        </section>
+
+        <section class="support-section animate-on-scroll">
+            <p class="support-text" data-copy="program.supportLead">לפרטים נוספים פנו לרכז בסניף שלכם</p>
+            <div class="support-contacts">
+                <a href="https://wa.me/972583730000" class="support-contact" target="_blank" rel="noopener noreferrer">
+                    <span class="material-icons contact-icon" aria-hidden="true">chat</span>
+                    <span dir="ltr">058-373-0000</span>
+                </a>
+                <a href="tel:0548473336" class="support-contact">
+                    <span class="material-icons contact-icon" aria-hidden="true">call</span>
+                    <span dir="ltr">054-847-3336</span>
+                </a>
+            </div>
+            <p class="memorial" data-copy="program.memorial">לע״נ זאב בן אברהם ז״ל</p>
+        </section>
+
+        <section class="share-section animate-on-scroll">
+            <p class="share-text">בתוכנית? שיתוף קטן מביא עוד חברים לחידון.</p>
+            <button type="button" class="share-button ripple" onclick="shareWebsite()">שיתוף לחברים</button>
+        </section>
+    </main>
+
+    <aside class="mobile-floating-dock" aria-label="ניווט מהיר">
+        <a href="#" class="dock-item dock-item--highlight" onclick="handleQuizNavigation(event)">
+            <span class="material-icons dock-icon" aria-hidden="true">quiz</span>
+            <span>חידון</span>
+        </a>
+        <a href="register.html" class="dock-item">
+            <span class="material-icons dock-icon" aria-hidden="true">how_to_reg</span>
+            <span>הרשמה</span>
+        </a>
+        <a href="winners.html" class="dock-item">
+            <span class="material-icons dock-icon" aria-hidden="true">emoji_events</span>
+            <span>זוכים</span>
+        </a>
+    </aside>
+
+    <footer class="modern-footer">
+        <p class="footer-credit"><span onclick="showContactInfo()">נבנה ע"י Y.D. Systems</span> · <a href="admin.html">ניהול</a></p>
+    </footer>
+</body>
+
+</html>
